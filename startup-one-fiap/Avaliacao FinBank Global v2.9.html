@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinBank Global v3.0 · Notas da nova versão</title>
+<style>
+  :root{
+    --bg:#f6f5f1; --paper:#ffffff; --ink:#1d2433; --muted:#5b6475; --line:#e3e1da;
+    --accent:#1f4e79; --accent-soft:#e8eef5;
+    --good:#1e7a4f; --good-soft:#e5f3ec;
+    --warn:#a35b00; --warn-soft:#fbf0e1;
+    --bad:#b0302a; --bad-soft:#f9e6e5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:40px 24px 80px}
+  header.hero{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:32px 36px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  h1{font-size:28px;line-height:1.25;margin:0 0 12px}
+  .hero p{margin:0;color:var(--muted)}
+  .badge{text-align:center;background:var(--accent);color:#fff;border-radius:12px;padding:18px 26px;min-width:150px}
+  .badge .l{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+  .badge .n{font-size:40px;font-weight:700;line-height:1}
+  .badge .d{font-size:13px;opacity:.85;margin-top:6px}
+  nav.toc{margin:20px 0 8px;display:flex;flex-wrap:wrap;gap:8px}
+  nav.toc a{font-size:14px;text-decoration:none;color:var(--accent);background:var(--accent-soft);
+    padding:6px 12px;border-radius:999px}
+  nav.toc a:hover{background:#d9e4f0}
+  nav.toc a.hot{background:var(--bad-soft);color:var(--bad)}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px 36px;margin-top:20px}
+  section.key{border:2px solid var(--bad)}
+  h2{font-size:21px;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  h2 .num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;
+    background:var(--accent-soft);color:var(--accent);font-size:16px}
+  section.key h2 .num{background:var(--bad-soft);color:var(--bad)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .t-req{background:var(--accent-soft);color:var(--accent)}
+  .t-key{background:var(--bad-soft);color:var(--bad)}
+  .t-ok{background:var(--good-soft);color:var(--good)}
+  p{margin:0 0 12px}
+  ul{margin:0 0 12px;padding-left:22px}
+  li{margin-bottom:8px}
+  .callout{border-left:4px solid var(--warn);background:var(--warn-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+  .callout.sev{border-color:var(--bad);background:var(--bad-soft)}
+  .callout.ok{border-color:var(--good);background:var(--good-soft)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:6px 0 18px}
+  .kpi{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fcfcfa}
+  .kpi .v{font-size:24px;font-weight:700;color:var(--accent);line-height:1.2}
+  .kpi .k{font-size:14px;color:var(--muted);margin-top:4px}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 14px}
+  .pillar{border-radius:10px;padding:14px 16px;background:var(--accent-soft);color:var(--accent);font-weight:700;text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 6px}
+  th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+  th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#faf9f6}
+  td:first-child{font-weight:700;white-space:nowrap;color:var(--accent)}
+  .src{font-size:13px;color:var(--muted);margin-top:10px}
+  .src b{color:var(--ink)}
+  .intro{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 36px;margin-top:20px}
+  .intro .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .intro h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .intro p{margin:0}
+  @media (max-width:720px){
+    header.hero,.intro .grid{grid-template-columns:1fr}
+    .pillars{grid-template-columns:1fr}
+    section,header.hero,.intro{padding:22px 20px}
+    td:first-child{white-space:normal}
+  }
+  @media print{
+    body{background:#fff}
+    nav.toc{display:none}
+    section,header.hero,.intro{break-inside:avoid-page;border-color:#ccc}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <p class="eyebrow">Trabalho FinBank Global · Notas da nova versão</p>
+    <h1>O que mudou da v2.9 para a v3.0</h1>
+    <p>A arquitetura e as decisões do grupo continuam as mesmas. Mudou a forma de apresentar, entraram os pontos da avaliação e foi feita uma correção encontrada na conferência dos fatos.</p>
+  </div>
+  <div class="badge">
+    <div class="l">Versão</div>
+    <div class="n">v3.0</div>
+    <div class="d">7 mudanças</div>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#m1">1. Formato executivo</a>
+  <a href="#m2">2. Anexo A removido</a>
+  <a href="#m3">3. Custos no FinOps</a>
+  <a href="#m4">4. Pergunta central</a>
+  <a href="#m5">5. Riscos técnicos</a>
+  <a href="#m6" class="hot">6. Correção de geografia</a>
+  <a href="#m7">7. Fatos conferidos</a>
+</nav>
+
+<section id="m1">
+  <h2><span class="num">1</span>Formato mais executivo (todos os slides) <span class="tag t-req">Requisito do enunciado</span></h2>
+  <ul>
+    <li>Cada título agora diz a conclusão do slide, alinhado à esquerda e em geral numa linha só.</li>
+    <li>Texto corrido com fonte mínima de 12 pt. As tabelas ficaram com 10 a 11,5 pt e o diagrama com 10 pt, porque são itens obrigatórios e densos por natureza.</li>
+    <li>O detalhe que saiu dos slides foi para as notas do apresentador, que servem de roteiro de fala.</li>
+    <li>A capa ficou separada (tese e 4 números), e o escopo ganhou um slide próprio (slide 2).</li>
+  </ul>
+</section>
+
+<section id="m2">
+  <h2><span class="num">2</span>Anexo A removido</h2>
+  <p>Nenhum slide cita mais o Anexo A, que antes aparecia em alguns deles. As fontes agora estão no rodapé de cada slide.</p>
+</section>
+
+<section id="m3">
+  <h2><span class="num">3</span>Números de custo no FinOps (slide 10)</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="v">US$ 290–505 mil</div><div class="k">Total estimado por mês</div></div>
+    <div class="kpi"><div class="v">~65%</div><div class="k">Custo do DR quente na AWS em relação à produção</div></div>
+    <div class="kpi"><div class="v">~80%</div><div class="k">Toda a continuidade (AWS + OCI) em relação à produção</div></div>
+    <div class="kpi"><div class="v">US$ 0,006–0,011</div><div class="k">Por transação</div></div>
+    <div class="kpi"><div class="v">US$ 0,24–0,42</div><div class="k">Por cliente por mês</div></div>
+  </div>
+  <ul>
+    <li>Tabela por bloco, alavancas de economia e o DR frio como alternativa rejeitada, agora com valor.</li>
+    <li><strong>Ponto novo:</strong> a reserva de capacidade da AWS é cobrada mesmo sem uso. Isso explica boa parte do custo do DR.</li>
+  </ul>
+</section>
+
+<section id="m4">
+  <h2><span class="num">4</span>Resposta à pergunta central em destaque</h2>
+  <p>No topo do slide 11, organizada em três pilares:</p>
+  <div class="pillars">
+    <div class="pillar">Continuidade</div>
+    <div class="pillar">Segurança</div>
+    <div class="pillar">Integridade</div>
+  </div>
+  <p>A mesma resposta se repete numa faixa de fechamento no slide 12.</p>
+</section>
+
+<section id="m5">
+  <h2><span class="num">5</span>Riscos técnicos incorporados</h2>
+  <ul>
+    <li><strong>IdP de crise independente do Entra ID</strong>, federado por SAML direto às contas de DR. Aparece nos slides 7, 8 (controle novo nº 2), 11 e 12. Precisa ser federado direto ao IAM porque o IAM Identity Center aceita só uma fonte de identidade.</li>
+    <li><strong>Kafka com MirrorMaker 2</strong> entra como POC 2, com plano B (Strimzi nos dois lados). A Microsoft suporta o MirrorMaker 2 no Event Hubs desde 2023. Mesmo assim, a sincronização de posições de leitura do MirrorMaker 2 não garante entrega exatamente-uma-vez, então haverá reentregas, que os consumidores idempotentes absorvem.</li>
+    <li><strong>DNS:</strong> ganhou um endpoint alternativo dentro do app.</li>
+  </ul>
+</section>
+
+<section id="m6" class="key">
+  <h2><span class="num">6</span>Correção de geografia <span class="tag t-key">A mudança mais importante</span></h2>
+  <div class="callout sev">
+    <p style="margin:0">Ao conferir os fatos, apareceu um problema no desenho. A região Azure de São Paulo foi lançada em Campinas e expandida para três zonas de disponibilidade em 2021, e a Microsoft constrói novos datacenters em Hortolândia e Sumaré. Isso põe o primário a poucos quilômetros de Vinhedo. Como os três provedores ficam no estado de São Paulo, Vinhedo não protegia contra o "desastre metropolitano", ao contrário do que a v2.9 dizia.</p>
+  </div>
+  <p><strong>O que mudou:</strong></p>
+  <table>
+    <thead><tr><th>Cenário</th><th>Novo texto</th></tr></thead>
+    <tbody>
+      <tr><td>Cenário 5</td><td>Queda da AWS ou desastre na Grande SP</td></tr>
+      <tr><td>Cenário 6</td><td>Desastre na região de Campinas</td></tr>
+      <tr><td>Cenário 7</td><td>Evento em todo o estado de SP, com meta declarada de <strong>RTO ≤ 72 h</strong> e <strong>RPO ≤ 15 min</strong>, como risco aceito pela diretoria</td></tr>
+    </tbody>
+  </table>
+  <ul style="margin-top:12px">
+    <li>Entrou um <strong>site no RJ</strong> com cópia imutável de backups e archive logs, no diagrama e nos custos.</li>
+  </ul>
+  <p class="src"><b>Fonte:</b> DatacenterDynamics</p>
+</section>
+
+<section id="m7">
+  <h2><span class="num">7</span>Fatos com data conferidos <span class="tag t-ok">Confirmado</span></h2>
+  <div class="callout ok">
+    <p style="margin:0">A adequação UE–Brasil está correta: Decisão de Execução (UE) 2026/179, de 26 de janeiro de 2026, acompanhada da Res. CD/ANPD 32/2026.</p>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
